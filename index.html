@@ -247,7 +247,70 @@ h1 [lang]{background:linear-gradient(100deg,var(--ink) 35%,var(--accent));-webki
 .wrap,.block>*,.tool,.hb,nav,.projs>*{min-width:0}
 @media(max-width:520px){.wrap{width:calc(100% - 28px)}.tool{padding:15px}.res{grid-template-columns:minmax(0,1fr)}.row{flex-wrap:wrap}.bits{gap:1px}.hb{gap:6px}.btn,.icon,nav a,.lang button{min-height:40px}.contact .btn{justify-content:center}.sp-in{max-width:100%}}
 @media(prefers-reduced-motion:reduce){.js .rv:not(.in){opacity:1;transform:none}}
-</style></head>
+</style><style>
+.skip-welcome #splash { display: none !important; }
+.skip-welcome body.lock { overflow: auto; }
+
+#site-visits {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  width: fit-content;
+  margin: 1rem 0 0;
+  padding: .45rem .85rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 600;
+}
+
+#site-visits img { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.lock) #site-visits {
+    animation: visits-in .65s ease-out both;
+  }
+
+  #site-visits {
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  #site-visits:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  @keyframes visits-in {
+    from { opacity: 0; translate: 0 -8px; scale: .94; }
+    70% { opacity: 1; scale: 1.03; }
+    to { opacity: 1; translate: 0 0; scale: 1; }
+  }
+}
+
+@media print { #site-visits { display: none; } }
+</style>
+
+<script>
+(() => {
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (mobile) document.documentElement.classList.add('skip-welcome');
+
+  document.addEventListener('DOMContentLoaded', () => {
+    if (mobile) document.getElementById('sp-go').click();
+
+    const image = document.querySelector('body > footer img[src^="https://hits.sh/"]');
+    if (!image) return;
+
+    const badge = image.closest('p');
+    badge.id = 'site-visits';
+    document.getElementById('home').prepend(badge);
+  }, { once: true });
+})();
+</script></head>
 <body>
 <div id="splash" hidden role="dialog" aria-modal="true" aria-labelledby="sp-h">
 <div class="sp-bg" aria-hidden="true"></div>
