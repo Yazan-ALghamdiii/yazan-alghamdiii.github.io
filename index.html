@@ -823,5 +823,33 @@ addEventListener('popstate',route);
 addEventListener('hashchange',()=>{if((location.hash==='#recruiter')!==wasOpen)route()});
 route();
 })();
+</script><script>
+(() => {
+  const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  for (const link of document.querySelectorAll('a[data-cv]')) {
+    const pdf = link.cloneNode(true);
+    pdf.href = './Yazan-Alghamdi-CV.pdf';
+    if (mobile) pdf.removeAttribute('download');
+    link.replaceWith(pdf);
+  }
+
+  const gmail = 'https://mail.google.com/mail/?view=cm&fs=1&to=Yazansd6%40gmail.com';
+  for (const link of document.querySelectorAll('a[href="#contact"], a[href="#recruiter"], a[href^="mailto:"]')) {
+    if (link.hash === '#recruiter') {
+      const contact = link.cloneNode(true);
+      contact.href = gmail + '&su=Job%20opportunity';
+      link.replaceWith(contact);
+    } else {
+      link.href = gmail;
+    }
+  }
+
+  document.querySelector('body > footer .wrap').insertAdjacentHTML('beforeend',
+    '<p><span lang="ar">زيارات الموقع</span><span lang="en">Site visits</span> ' +
+    '<img src="https://hits.sh/yazan-alghamdiii.github.io.svg?view=total&amp;label=Visits&amp;color=245683" alt="Visits" height="20" style="vertical-align:middle" referrerpolicy="no-referrer"></p>'
+  );
+})();
 </script></body>
 </html>
