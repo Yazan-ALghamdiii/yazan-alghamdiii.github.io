@@ -310,7 +310,40 @@ h1 [lang]{background:linear-gradient(100deg,var(--ink) 35%,var(--accent));-webki
     document.getElementById('home').prepend(badge);
   }, { once: true });
 })();
-</script></head>
+</script><style>
+@media screen and (max-width: 880px),
+       screen and (hover: none) and (pointer: coarse) {
+  html { scroll-behavior: auto; }
+  body::after { display: none; }
+
+  body > header {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .js .rv:not(.in) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js .rv.in,
+  .hero::before,
+  .hero::after,
+  .wire,
+  .tl .now::before,
+  .wv { animation: none; }
+
+  .gal { scroll-snap-type: x proximity; }
+
+  #log {
+    height: auto;
+    min-height: 250px;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+}
+</style></head>
 <body>
 <div id="splash" hidden role="dialog" aria-modal="true" aria-labelledby="sp-h">
 <div class="sp-bg" aria-hidden="true"></div>
