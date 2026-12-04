@@ -508,7 +508,33 @@ document.addEventListener('DOMContentLoaded', () => {
   stats.innerHTML = '<span lang="ar">عرض إحصاءات الزيارات ↗</span><span lang="en">View visit statistics ↗</span>';
   description.append(stats);
 }, { once: true });
-</script></head>
+</script><style>
+.btn {
+  justify-content: center;
+  min-height: 46px;
+  max-width: 100%;
+  padding-inline: clamp(1rem, 3vw, 1.55rem);
+  border-radius: 999px;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.btn.primary {
+  background: var(--accent);
+  background: linear-gradient(115deg, var(--accent),
+    color-mix(in srgb, var(--accent) 87%, var(--ink)));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+
+.hero .actions .btn:not(.primary) {
+  background: linear-gradient(155deg, var(--surface), var(--soft));
+}
+
+@media (hover: none) {
+  .btn:hover { transform: none; }
+  .btn:hover::after { transform: translateX(-120%); }
+}
+</style></head>
 <body>
 <div id="splash" hidden role="dialog" aria-modal="true" aria-labelledby="sp-h">
 <div class="sp-bg" aria-hidden="true"></div>
