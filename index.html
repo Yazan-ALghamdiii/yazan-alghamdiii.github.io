@@ -297,10 +297,10 @@ h1 [lang]{background:linear-gradient(100deg,var(--ink) 35%,var(--accent));-webki
   const mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-  if (mobile) document.documentElement.classList.add('skip-welcome');
+
 
   document.addEventListener('DOMContentLoaded', () => {
-    if (mobile) document.getElementById('sp-go').click();
+  
 
     const image = document.querySelector('body > footer img[src^="https://hits.sh/"]');
     if (!image) return;
