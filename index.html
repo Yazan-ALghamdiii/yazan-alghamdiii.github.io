@@ -343,7 +343,94 @@ h1 [lang]{background:linear-gradient(100deg,var(--ink) 35%,var(--accent));-webki
     overflow-wrap: anywhere;
   }
 }
-</style></head>
+</style><style>
+.visit-card {
+  width: min(100%, 320px);
+  margin: 16px 0 0;
+  overflow: hidden;
+  color: #edf6ff;
+  background: linear-gradient(125deg, #10294a, #091827 75%);
+  border: 1px solid #3d6490;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px #10294a26;
+}
+
+.visit-card summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: .65rem;
+  padding: .65rem .8rem;
+  min-height: 56px;
+  cursor: pointer;
+  list-style: none;
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.visit-card summary::-webkit-details-marker { display: none; }
+.visit-card summary:focus-visible { outline: 2px solid #9de1ff; outline-offset: -4px; }
+.visit-card summary:hover { background: #ffffff0c; }
+
+.visit-card-icon {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: #9de1ff;
+  background: #6ecbff21;
+  border-radius: 9px;
+  font-size: 1.2rem;
+}
+
+.visit-card img { display: block; border-radius: 4px; }
+.visit-card-arrow { color: #9de1ff; transform: rotate(90deg); }
+.visit-card[open] .visit-card-arrow { transform: rotate(-90deg); }
+
+.visit-card p {
+  margin: 0;
+  padding: .7rem .85rem .85rem;
+  border-top: 1px solid #ffffff28;
+  color: #c6deef;
+  font-size: .8rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.lock) .visit-card { animation: visit-card-in .45s ease-out both; }
+  .visit-card-arrow { transition: transform .2s ease; }
+  .visit-card[open] p { animation: visit-card-in .2s ease-out both; }
+
+  @keyframes visit-card-in {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media print { .visit-card { display: none; } }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const old = document.getElementById('site-visits');
+  const count = old?.querySelector('img');
+  if (!count) return;
+
+  const card = document.createElement('details');
+  card.className = 'visit-card';
+  card.innerHTML = `
+    <summary>
+      <span class="visit-card-icon" aria-hidden="true">↗</span>
+      <span><span lang="ar">زيارات الموقع</span><span lang="en">Site visits</span></span>
+      <span class="visit-card-arrow" aria-hidden="true">›</span>
+    </summary>
+    <p>
+      <span lang="ar">إجمالي مرات فتح البورتفوليو، ويشمل الزيارات المتكررة.</span>
+      <span lang="en">Total portfolio views, including repeat visits.</span>
+    </p>`;
+  card.querySelector('.visit-card-arrow').before(count);
+  old.replaceWith(card);
+}, { once: true });
+</script></head>
 <body>
 <div id="splash" hidden role="dialog" aria-modal="true" aria-labelledby="sp-h">
 <div class="sp-bg" aria-hidden="true"></div>
