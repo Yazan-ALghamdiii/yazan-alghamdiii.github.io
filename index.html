@@ -430,6 +430,84 @@ document.addEventListener('DOMContentLoaded', () => {
   card.querySelector('.visit-card-arrow').before(count);
   old.replaceWith(card);
 }, { once: true });
+</script><style>
+.visit-card {
+  width: min(100%, 360px);
+  color: #f4f8ff;
+  background: radial-gradient(ellipse at 100% 0, #264c73, transparent 72%), #0c192b;
+  border: 1px solid #52749a;
+  border-radius: 20px;
+  box-shadow: 0 10px 24px #07142638;
+}
+
+.visit-card summary {
+  min-height: 68px;
+  padding: .7rem .85rem;
+  gap: .7rem;
+}
+
+.visit-card summary:hover,
+.visit-card[open] summary { background: #ffffff0d; }
+
+.visit-card-icon {
+  width: 35px;
+  height: 35px;
+  border: 1px solid #86c5ff66;
+  color: #b7eaff;
+  background: #86c5ff26;
+}
+
+.visit-card img {
+  box-sizing: content-box;
+  height: 24px;
+  width: auto;
+  padding: 4px 7px;
+  border: 1px solid #6c9ccc;
+  border-radius: 9px;
+  background: #182c47;
+}
+
+.visit-card-arrow {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff18;
+  font-size: 0;
+  transform: none;
+}
+
+.visit-card-arrow::before { content: '+'; font-size: 18px; }
+.visit-card[open] .visit-card-arrow { transform: none; }
+.visit-card[open] .visit-card-arrow::before { content: '−'; }
+
+.visit-card a {
+  display: block;
+  margin-top: .5rem;
+  color: #aadaff;
+  width: fit-content;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .visit-card summary:active { background: #ffffff20; }
+  .visit-card[open] img { animation: visit-number .35s ease-out; }
+  @keyframes visit-number { 50% { transform: scale(1.08); } }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const description = document.querySelector('.visit-card p');
+  if (!description) return;
+
+  const stats = document.createElement('a');
+  stats.href = 'https://hits.sh/yazan-alghamdiii.github.io/';
+  stats.target = '_blank';
+  stats.rel = 'noopener noreferrer';
+  stats.innerHTML = '<span lang="ar">عرض إحصاءات الزيارات ↗</span><span lang="en">View visit statistics ↗</span>';
+  description.append(stats);
+}, { once: true });
 </script></head>
 <body>
 <div id="splash" hidden role="dialog" aria-modal="true" aria-labelledby="sp-h">
@@ -1031,7 +1109,7 @@ route();
 
   document.querySelector('body > footer .wrap').insertAdjacentHTML('beforeend',
     '<p><span lang="ar">زيارات الموقع</span><span lang="en">Site visits</span> ' +
-    '<img src="https://hits.sh/yazan-alghamdiii.github.io.svg?view=total&amp;label=Visits&amp;color=245683" alt="Visits" height="20" style="vertical-align:middle" referrerpolicy="no-referrer"></p>'
+    '<img src="https://hits.sh/yazan-alghamdiii.github.io.svg?view=total&amp;label=%20&amp;style=flat-square&amp;color=182c47" alt="Visits" height="20" style="vertical-align:middle" referrerpolicy="no-referrer"></p>'
   );
 })();
 </script></body>
